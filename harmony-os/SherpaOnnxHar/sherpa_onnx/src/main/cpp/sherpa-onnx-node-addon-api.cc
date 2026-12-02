@@ -76,5 +76,7 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
 #if __OHOS__
 NODE_API_MODULE(sherpa_onnx, Init)
 #else
-NODE_API_MODULE(addon, Init)
+// The Node 16 headers used by the Linux arm64 build register NODE_API_MODULE
+// in a static constructor. Export an initializer Node can call for each worker.
+NAPI_MODULE_INIT() { return Napi::RegisterModule(env, exports, Init); }
 #endif
